@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+      <h2>Welcome, <span id="internName">Loading...</span></h2>
+      <p>Referral Code: <span id="referralCode">...</span></p>
+      <p>Total Donations Raised: ₹<span id="donations">0</span></p>
+    </div>
+    <div> </div>
+    <div>
+        <h3>Rewards</h3>
+      <ul>
+       <li>Bronze Badge ₹500+</li>
+       <li>Silver Badge ₹1000+</li>
+       <li>Gold Badge ₹2000+</li>
+     </ul>
+    </div>
+
+  <script>
+    fetch('http://localhost:5000/api/intern') // replace with your backend API
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("internName").innerText = data.name;
+        document.getElementById("referralCode").innerText = data.referralCode;
+        document.getElementById("donations").innerText = data.donations;
+      })
+      .catch(err => console.log("Error fetching data", err));
+  </script>
+</body>
+</html>
